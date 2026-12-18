@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
 import api from '../api/axios';
+import EncabezadoPagina from '../components/EncabezadoPagina';
 import { metodosParaMoneda, ajustarMetodo } from '../utils/metodosPago';
 
 
@@ -53,12 +54,11 @@ function Clientes() {
 
   return (
     <div>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 'var(--espacio-lg)', flexWrap: 'wrap', gap: 'var(--espacio-md)' }}>
-        <h1 className="texto-display" style={{ fontSize: '22px' }}>Clientes y fiados</h1>
+      <EncabezadoPagina titulo="Clientes y fiados" subtitulo="Cuentas por cobrar y abonos de cada cliente">
         <button onClick={() => setMostrarNuevoCliente(true)} style={estiloBotonSecundario}>
           + Cliente nuevo
         </button>
-      </div>
+      </EncabezadoPagina>
 
       {!cargando && Object.keys(totalesPorMoneda).length > 0 && (
         <div

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
 import api from '../api/axios';
+import EncabezadoPagina from '../components/EncabezadoPagina';
 
 function Tasas() {
   const [tasaActual, setTasaActual] = useState(null);
@@ -97,9 +98,7 @@ function Tasas() {
 
   return (
     <div>
-      <h1 className="texto-display" style={{ fontSize: '22px', marginBottom: 'var(--espacio-lg)' }}>
-        Tasas de cambio
-      </h1>
+      <EncabezadoPagina titulo="Tasas de cambio" subtitulo="Tasas vigentes para convertir entre dólares, pesos y bolívares" />
 
       {cargando && <p style={{ color: 'var(--gris-concreto)' }}>Cargando...</p>}
 

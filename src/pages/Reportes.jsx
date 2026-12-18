@@ -3,6 +3,7 @@ import { toast } from 'react-toastify';
 import { PieChart, Pie, Cell, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 import * as XLSX from 'xlsx';
 import api from '../api/axios';
+import EncabezadoPagina, { Segmentado } from '../components/EncabezadoPagina';
 
 const COLORES_TORTA = ['#B4241C', '#8B877F', '#1A1A1A', '#D9D5CC', '#7A1812'];
 const MONEDAS = ['USD', 'COP', 'VES'];
@@ -112,50 +113,17 @@ function Reportes() {
 
   return (
     <div>
-      <div
-        style={{
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'flex-end',
-          marginBottom: 'var(--espacio-lg)',
-          flexWrap: 'wrap',
-          gap: 'var(--espacio-md)'
-        }}
-      >
-        <h1 className="texto-display" style={{ fontSize: '22px' }}>Reportes</h1>
-
-        <div style={{ display: 'flex', gap: 'var(--espacio-lg)', alignItems: 'flex-end', flexWrap: 'wrap' }}>
-          <div style={{ textAlign: 'right' }}>
-            <label style={estiloLabelMoneda}>Ver tortas en</label>
-            <div style={{ display: 'flex', gap: '4px' }}>
-              {MONEDAS.map((m) => (
-                <button
-                  key={m}
-                  onClick={() => setMonedaReporte(m)}
-                  style={{
-                    padding: '8px 14px',
-                    border: 'var(--borde-fino)',
-                    borderColor: monedaReporte === m ? 'var(--rojo-cerveloza)' : 'var(--gris-concreto)',
-                    backgroundColor: monedaReporte === m ? 'var(--rojo-cerveloza)' : 'transparent',
-                    color: monedaReporte === m ? 'var(--blanco-hueso)' : 'var(--grafito)',
-                    fontFamily: 'var(--fuente-base)',
-                    fontWeight: 600,
-                    fontSize: '14px',
-                    cursor: 'pointer',
-                    borderRadius: 'var(--radio-sm)'
-                  }}
-                >
-                  {m}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <button onClick={descargarExcel} disabled={productosMasVendidos.length === 0} style={estiloBotonPrimario}>
-            Descargar Excel
-          </button>
-        </div>
-      </div>
+      <EncabezadoPagina titulo="Reportes" subtitulo="Ventas, productos más vendidos y métodos de pago por período">
+        <Segmentado
+          etiqueta="Ver tortas en"
+          opciones={MONEDAS.map((m) => ({ valor: m, etiqueta: m === 'VES' ? 'Bs' : m }))}
+          valor={monedaReporte}
+          onCambiar={setMonedaReporte}
+        />
+        <button onClick={descargarExcel} disabled={productosMasVendidos.length === 0} style={estiloBotonPrimario}>
+          Descargar Excel
+        </button>
+      </EncabezadoPagina>
 
       <form
         onSubmit={aplicarFiltro}
@@ -417,15 +385,6 @@ function CampoFecha({ etiqueta, valor, onCambiar }) {
     </div>
   );
 }
-
-const estiloLabelMoneda = {
-  display: 'block',
-  fontSize: '14px',
-  color: 'var(--gris-concreto)',
-  marginBottom: '4px',
-  textTransform: 'uppercase',
-  letterSpacing: '0.05em'
-};
 
 const estiloKpi = {
   borderTop: '1px solid var(--linea)',

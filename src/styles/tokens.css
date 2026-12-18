@@ -23,6 +23,7 @@
   /* ===== Tipografía ===== */
   --fuente-display: 'Archivo Black', sans-serif;
   --fuente-base: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --fuente-cifras: 'IBM Plex Mono', ui-monospace, 'Consolas', monospace;
 
   /* ===== Espaciado (base 8px) ===== */
   --espacio-xs: 4px;
@@ -89,8 +90,18 @@ p {
 }
 
 .cifra-dinero {
+  font-family: var(--fuente-cifras);
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
   text-align: right;
+}
+
+/* Los títulos display con cifras mantienen su fuente de marca */
+.texto-display.cifra-dinero {
+  font-family: var(--fuente-display);
+  font-weight: 400;
+  letter-spacing: -0.01em;
 }
 
 /* ===== Títulos de página: acento rojo a la izquierda ===== */

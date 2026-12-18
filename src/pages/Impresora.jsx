@@ -1,4 +1,5 @@
 import { useLayoutEffect, useMemo, useRef, useState } from 'react';
+import EncabezadoPagina from '../components/EncabezadoPagina';
 import { toast } from 'react-toastify';
 import { FiPrinter, FiRotateCcw, FiAlertTriangle, FiCheckCircle } from 'react-icons/fi';
 import ReciboImprimible from '../components/ReciboImprimible';
@@ -81,22 +82,14 @@ function Impresora() {
 
   return (
     <div>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: 'var(--espacio-lg)', flexWrap: 'wrap', gap: 'var(--espacio-md)' }}>
-        <div>
-          <h1 className="texto-display" style={{ fontSize: '22px' }}>Impresora</h1>
-          <p style={{ fontSize: '14px', color: 'var(--gris-concreto)', margin: '6px 0 0' }}>
-            Prueba y ajusta cómo salen los tickets · la configuración se guarda en este computador
-          </p>
-        </div>
-        <div style={{ display: 'flex', gap: 'var(--espacio-sm)', flexWrap: 'wrap' }}>
-          <button onClick={restablecer} style={estiloBotonSecundario}>
-            <FiRotateCcw size={15} /> Restablecer
-          </button>
-          <button onClick={() => imprimirDocumento('ticket')} style={estiloBotonPrimario}>
-            <FiPrinter size={16} /> Imprimir ticket de prueba
-          </button>
-        </div>
-      </div>
+      <EncabezadoPagina titulo="Impresora" subtitulo="Prueba y ajusta cómo salen los tickets · la configuración se guarda en este computador">
+        <button onClick={restablecer} style={estiloBotonSecundario}>
+          <FiRotateCcw size={15} /> Restablecer
+        </button>
+        <button onClick={() => imprimirDocumento('ticket')} style={estiloBotonPrimario}>
+          <FiPrinter size={16} /> Imprimir ticket de prueba
+        </button>
+      </EncabezadoPagina>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))', gap: 'var(--espacio-lg)', alignItems: 'start' }}>
         {/* ===== Ajustes ===== */}

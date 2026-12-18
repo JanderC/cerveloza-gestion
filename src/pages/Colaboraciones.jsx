@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { toast } from 'react-toastify';
 import { FiSearch } from 'react-icons/fi';
 import api from '../api/axios';
+import EncabezadoPagina from '../components/EncabezadoPagina';
 
 function Colaboraciones() {
   const [productos, setProductos] = useState([]);
@@ -87,12 +88,10 @@ function Colaboraciones() {
 
   return (
     <div>
-      <h1 className="texto-display" style={{ fontSize: '22px', marginBottom: 'var(--espacio-lg)' }}>
-        Colaboraciones y muestras
-      </h1>
-      <p style={{ fontSize: '14px', color: 'var(--gris-concreto)', marginBottom: 'var(--espacio-xl)', maxWidth: '560px' }}>
-        Registra productos entregados como regalo, patrocinio o muestra — descuenta el inventario pero no genera ingreso en caja.
-      </p>
+      <EncabezadoPagina
+        titulo="Colaboraciones y muestras"
+        subtitulo="Productos entregados como regalo, patrocinio o muestra: descuentan inventario pero no generan ingreso en caja"
+      />
 
       <div className="grid-2col" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--espacio-xl)' }}>
         {/* Formulario */}

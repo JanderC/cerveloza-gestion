@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
 import api from '../api/axios';
+import EncabezadoPagina from '../components/EncabezadoPagina';
 
 function Catalogo() {
   const [productos, setProductos] = useState([]);
@@ -29,9 +30,7 @@ function Catalogo() {
 
   return (
     <div>
-      <h1 className="texto-display" style={{ fontSize: '22px', marginBottom: 'var(--espacio-md)' }}>
-        Catálogo
-      </h1>
+      <EncabezadoPagina titulo="Catálogo" subtitulo="Productos disponibles con su precio y stock" />
 
       <input
         placeholder="Buscar por nombre o código..."

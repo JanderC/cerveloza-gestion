@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
 import api from '../api/axios';
+import EncabezadoPagina from '../components/EncabezadoPagina';
 
 function MetodosPago() {
   const [metodos, setMetodos] = useState([]);
@@ -55,9 +56,7 @@ function MetodosPago() {
 
   return (
     <div>
-      <h1 className="texto-display" style={{ fontSize: '22px', marginBottom: 'var(--espacio-lg)' }}>
-        Métodos de pago
-      </h1>
+      <EncabezadoPagina titulo="Métodos de pago" subtitulo="Formas de pago y cuentas que aceptas al vender" />
 
       <p style={{ fontSize: '16px', color: 'var(--gris-concreto)', marginBottom: 'var(--espacio-lg)', maxWidth: '480px' }}>
         Aquí administras las formas de pago y cuentas que aceptas al vender (efectivo, punto de venta, Nequi,

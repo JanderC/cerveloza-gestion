@@ -1,0 +1,207 @@
+/* =====================================================================
+   Componentes comunes del rediseño: banda de encabezado de cada módulo,
+   píldoras de estado y selector segmentado.
+   ===================================================================== */
+
+.encabezado-pagina {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: var(--espacio-lg);
+  padding: 22px 26px;
+  border-radius: var(--radio-lg);
+  color: var(--blanco-hueso);
+  background:
+    radial-gradient(520px 260px at 100% 0%, rgba(180, 36, 28, 0.32), transparent 70%),
+    linear-gradient(135deg, #24211F 0%, var(--grafito) 100%);
+  box-shadow: var(--sombra-md);
+}
+
+.encabezado-pagina.con-pestanas {
+  padding-bottom: 0;
+}
+
+.ep-fila {
+  display: flex;
+  align-items: center;
+  gap: 14px 18px;
+  flex-wrap: wrap;
+}
+
+.ep-textos {
+  margin-right: auto;
+  min-width: 0;
+}
+
+.ep-titulo {
+  margin: 0;
+  font-family: var(--fuente-display);
+  font-weight: 400;
+  font-size: clamp(24px, 2.6vw, 32px);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: #fff;
+}
+
+.ep-subtitulo {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: #B3ADA4;
+  max-width: 70ch;
+}
+
+.ep-estado,
+.ep-acciones {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ----- Píldoras ----- */
+.ep-pildora {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #E8E4DD;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.ep-pildora i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.ep-pildora-ok i { background: #4CC483; box-shadow: 0 0 0 3px rgba(76, 196, 131, 0.18); }
+.ep-pildora-alerta i { background: #E0A74A; box-shadow: 0 0 0 3px rgba(224, 167, 74, 0.18); }
+.ep-pildora-error i { background: #FF6B5F; box-shadow: 0 0 0 3px rgba(255, 107, 95, 0.18); }
+
+/* ----- Pestañas ----- */
+.ep-pestanas {
+  display: flex;
+  gap: 4px;
+  margin-top: 18px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.ep-pestanas button {
+  flex: none;
+  border: 0;
+  background: none;
+  color: #B3ADA4;
+  padding: 12px 16px;
+  min-height: 46px;
+  font-family: var(--fuente-base);
+  font-weight: 600;
+  font-size: 14px;
+  border-bottom: 3px solid transparent;
+  cursor: pointer;
+  transition: color var(--transicion), border-color var(--transicion);
+}
+
+.ep-pestanas button:hover { color: #fff; }
+
+.ep-pestanas button.activa {
+  color: #fff;
+  border-bottom-color: var(--rojo-claro);
+}
+
+.ep-contador {
+  margin-left: 7px;
+  padding: 1px 8px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.12);
+  font-size: 12px;
+  font-family: var(--fuente-cifras);
+}
+
+/* ----- Selector segmentado ----- */
+.segmentado {
+  display: inline-flex;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.segmentado button {
+  min-width: 56px;
+  min-height: 38px;
+  padding: 7px 14px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: #CFC9C0;
+  font-family: var(--fuente-base);
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background var(--transicion), color var(--transicion);
+}
+
+.segmentado button.activo {
+  background: var(--rojo-cerveloza);
+  color: #fff;
+  box-shadow: var(--sombra-roja);
+}
+
+.segmentado-claro {
+  background: var(--gris-humo);
+  border: 1px solid var(--linea);
+}
+
+.segmentado-claro button { color: var(--gris-concreto); }
+.segmentado-claro button.activo { color: #fff; }
+
+/* ----- Lo que cada módulo ponga dentro de la banda se adapta al fondo oscuro ----- */
+.encabezado-pagina button[style*='background-color: transparent'],
+.encabezado-pagina button[style*='background: none'] {
+  background-color: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  color: var(--blanco-hueso) !important;
+  box-shadow: none !important;
+}
+
+.encabezado-pagina button[style*='background-color: transparent']:not(:disabled):hover,
+.encabezado-pagina button[style*='background: none']:not(:disabled):hover {
+  background-color: rgba(255, 255, 255, 0.12) !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+}
+
+/* Botones de "salida" (borde/texto rojo) se leen en rojo claro sobre oscuro */
+.encabezado-pagina button[style*='color: var(--rojo-cerveloza)'] {
+  color: #FF8A80 !important;
+  border-color: rgba(255, 138, 128, 0.45) !important;
+}
+
+.encabezado-pagina [style*='color: var(--gris-concreto)'] {
+  color: #B3ADA4 !important;
+}
+
+.encabezado-pagina label {
+  color: #B3ADA4 !important;
+}
+
+.encabezado-pagina input,
+.encabezado-pagina select {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  color: var(--blanco-hueso) !important;
+  color-scheme: dark;
+}
+
+@media (max-width: 640px) {
+  .encabezado-pagina {
+    padding: 18px 18px;
+    border-radius: var(--radio-md);
+  }
+  .encabezado-pagina.con-pestanas { padding-bottom: 0; }
+  .ep-acciones { width: 100%; }
+}

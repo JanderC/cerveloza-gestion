@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
 import api from '../api/axios';
+import EncabezadoPagina from '../components/EncabezadoPagina';
 
 const MONEDAS = ['USD', 'COP', 'VES'];
 
@@ -71,12 +72,7 @@ function Bloques() {
 
   return (
     <div>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 'var(--espacio-lg)', flexWrap: 'wrap', gap: 'var(--espacio-sm)' }}>
-        <h1 className="texto-display" style={{ fontSize: '22px' }}>Bloques de venta</h1>
-        <span style={{ fontSize: '13px', color: 'var(--gris-concreto)' }}>
-          Las ventas se agrupan por bloque, no por fecha
-        </span>
-      </div>
+      <EncabezadoPagina titulo="Bloques de venta" subtitulo="Las ventas se agrupan por bloque, no por fecha" />
 
       {/* ===== Bloque abierto ===== */}
       <div

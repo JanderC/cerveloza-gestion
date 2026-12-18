@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
 import api from '../api/axios';
+import EncabezadoPagina from '../components/EncabezadoPagina';
 
 function Usuarios() {
   const [usuarios, setUsuarios] = useState([]);
@@ -35,19 +36,11 @@ function Usuarios() {
 
   return (
     <div>
-      <div
-        style={{
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          marginBottom: 'var(--espacio-lg)'
-        }}
-      >
-        <h1 className="texto-display" style={{ fontSize: '22px' }}>Usuarios</h1>
+      <EncabezadoPagina titulo="Usuarios" subtitulo="Cuentas de acceso al sistema y sus roles">
         <button onClick={() => setMostrarFormulario(true)} style={estiloBotonPrimario}>
           + Nuevo usuario
         </button>
-      </div>
+      </EncabezadoPagina>
 
       {cargando && <p style={{ color: 'var(--gris-concreto)' }}>Cargando...</p>}
 

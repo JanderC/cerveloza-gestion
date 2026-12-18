@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { toast } from 'react-toastify';
 import api from '../api/axios';
+import EncabezadoPagina from '../components/EncabezadoPagina';
 
 const MONEDAS = ['USD', 'COP', 'VES'];
 const POR_PAGINA = 8;
@@ -126,21 +127,11 @@ function Productos() {
 
   return (
     <div>
-      <div
-        style={{
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          marginBottom: 'var(--espacio-lg)',
-          flexWrap: 'wrap',
-          gap: 'var(--espacio-md)'
-        }}
-      >
-        <h1 className="texto-display" style={{ fontSize: '22px' }}>Productos</h1>
+      <EncabezadoPagina titulo="Productos" subtitulo="Inventario, precios y costos">
         <button onClick={abrirNuevo} style={estiloBotonPrimario}>
           + Nuevo producto
         </button>
-      </div>
+      </EncabezadoPagina>
 
       {/* Tarjeta de capital total en inventario */}
       {tasa && productos.length > 0 && (

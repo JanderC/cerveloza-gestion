@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
 import { FiArrowDownLeft, FiArrowUpRight, FiCreditCard, FiDollarSign, FiSmartphone, FiRepeat } from 'react-icons/fi';
 import api from '../api/axios';
+import EncabezadoPagina from '../components/EncabezadoPagina';
 import { obtenerFechaCaracas } from '../utils/fechaCaracas';
 
 const MONEDAS = ['USD', 'COP', 'VES'];
@@ -185,23 +186,7 @@ function Financiero() {
 
   return (
     <div>
-      <div
-        style={{
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'flex-end',
-          marginBottom: 'var(--espacio-lg)',
-          flexWrap: 'wrap',
-          gap: 'var(--espacio-md)'
-        }}
-      >
-        <div>
-          <h1 className="texto-display" style={{ fontSize: '22px' }}>Financiero</h1>
-          <p style={{ fontSize: '14px', color: 'var(--gris-concreto)', margin: '6px 0 0' }}>
-            Tesorería · el efectivo de cada cierre de caja entra acá
-          </p>
-        </div>
-
+      <EncabezadoPagina titulo="Financiero" subtitulo="Tesorería · el efectivo de cada cierre de caja entra acá">
         {/* ===== Acciones ===== */}
         <div style={{ display: 'flex', gap: 'var(--espacio-sm)', flexWrap: 'wrap', alignItems: 'center' }}>
           {esAdmin ? (
@@ -226,7 +211,7 @@ function Financiero() {
             </>
           )}
         </div>
-      </div>
+      </EncabezadoPagina>
 
       {/* ===== Saldos disponibles por moneda ===== */}
       <div

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
 import api from '../api/axios';
+import EncabezadoPagina from '../components/EncabezadoPagina';
 import ReciboCierreImprimible from '../components/ReciboCierreImprimible';
 import { imprimirDocumento } from '../utils/imprimir';
 import { useNavigate } from 'react-router-dom';
@@ -86,22 +87,12 @@ function Caja() {
 
   return (
     <div>
-      <div
-        style={{
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'baseline',
-          marginBottom: 'var(--espacio-lg)',
-          flexWrap: 'wrap',
-          gap: 'var(--espacio-sm)'
-        }}
-      >
-        <h1 className="texto-display" style={{ fontSize: '22px' }}>Caja</h1>
+      <EncabezadoPagina titulo="Caja" subtitulo="Apertura, cuadre y cierre del turno de efectivo">
         {/* El Financiero es independiente de la caja: se entra con o sin turno abierto */}
         <button onClick={() => navigate('/financiero')} style={estiloBotonSecundario}>
           Ir al Financiero
         </button>
-      </div>
+      </EncabezadoPagina>
 
       {cargando && <p style={{ color: 'var(--gris-concreto)' }}>Cargando...</p>}
 
